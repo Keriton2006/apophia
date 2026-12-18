@@ -1,0 +1,78 @@
+/* ==========================================================================
+   animations.css : keyframes, reveal states, loader, transitions
+   Reveal states only apply when JavaScript has added the "js" class,
+   so content is always visible if scripts fail to load.
+   ========================================================================== */
+
+@keyframes blink { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes cue { 0% { transform: translateY(-20px); } 100% { transform: translateY(60px); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(8px); } }
+@keyframes loaderFill { to { transform: scaleX(1); } }
+@keyframes loaderSafety { to { opacity: 0; visibility: hidden; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Loader */
+.has-loader .loader { animation: loaderSafety 0.5s ease 5s forwards; } /* CSS safety net if scripts fail */
+.has-loader .loader__bar i { animation: loaderFill 1.1s var(--ease) forwards; }
+.has-loader .loader__logo, .has-loader .loader__name { animation: fadeIn 0.8s var(--ease) both; }
+.has-loader .loader__name { animation-delay: 0.15s; }
+.loader { transition: opacity 0.6s var(--ease), visibility 0.6s; }
+.loader.is-done { opacity: 0; visibility: hidden; }
+
+/* Page curtain used between pages */
+.curtain { transition: opacity 0.32s var(--ease); }
+.is-leaving .curtain { opacity: 1; pointer-events: all; }
+
+/* Scroll cue */
+.scroll-cue__line i { animation: cue 2s var(--ease) infinite; }
+
+/* Reveal on scroll */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal="fade"] { transform: none; }
+.js [data-reveal="left"] { transform: translateX(-36px); }
+.js [data-reveal="right"] { transform: translateX(36px); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Image mask reveal (solid colour curtain slides away, no gradients) */
+.js [data-mask] { position: relative; overflow: hidden; }
+.js [data-mask]::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; background: var(--mask, var(--black));
+  transform-origin: top; transition: transform 1.2s var(--ease-out); transition-delay: var(--d, 0ms);
+}
+.js [data-mask].is-visible::before { transform: scaleY(0); }
+.js [data-mask] img { transform: scale(1.12); transition: transform 1.8s var(--ease-out); transition-delay: var(--d, 0ms); }
+.js [data-mask].is-visible img { transform: scale(1); }
+.js .frame[data-mask]:hover img { transform: scale(1.04); transition-delay: 0ms; transition-duration: 1.2s; }
+.s-light [data-mask], .s-paper [data-mask] { --mask: var(--paper); }
+
+/* Split text: words rise out of a mask */
+.js [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.js [data-split] .w > span {
+  display: inline-block; transform: translateY(110%);
+  transition: transform 1s var(--ease-out); transition-delay: calc(var(--i) * 60ms + var(--d, 0ms));
+}
+.js [data-split].is-visible .w > span { transform: none; }
+/* Hero entrance */
+.js .hero [data-reveal], .js .page-hero [data-reveal], .js .hero [data-split] .w > span, .js .page-hero [data-split] .w > span { transition-duration: 1.1s; }
+
+/* Timeline items fade in as they enter */
+.js .t-item__body, .js .t-item__media { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease-out), transform 1s var(--ease-out); }
+.js .t-item.is-visible .t-item__body, .js .t-item.is-visible .t-item__media { opacity: 1; transform: none; }
+.js .t-item.is-visible .t-item__media { transition-delay: 0.15s; }
+
+/* Reduced motion: no movement, no smooth scroll, no loader animation */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; }
+  .js [data-reveal], .js [data-split] .w > span, .js .t-item__body, .js .t-item__media { opacity: 1 !important; transform: none !important; }
+  .js [data-mask]::before { display: none; }
+  .js [data-mask] img { transform: none; }
+  .scroll-cue__line i { animation: none; }
+  .eyes.is-blinking .eye__lid { animation: none; }
+}

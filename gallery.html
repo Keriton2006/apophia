@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Gallery | Apophia, Guild President 2027/2028</title>
+<meta name="description" content="A gallery of photographs of Apophia at Victoria University: portraits, events and ceremonies.">
+<meta name="theme-color" content="#0a1f4f">
+<meta property="og:title" content="Photo Gallery | Apophia, Guild President 2027/2028">
+<meta property="og:description" content="A gallery of photographs of Apophia at Victoria University: portraits, events and ceremonies.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("aph-seen")){document.documentElement.classList.add("has-loader")}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__logo"><img src="assets/images/branding/vu-badge.png" alt="" width="84" height="84"></div>
+    <div class="loader__name">Apophia</div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+</div>
+<div class="curtain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__bar">
+    <a class="brand" href="index.html" aria-label="Apophia, Guild President 2027/2028, home">
+      <span class="brand__logo"><img src="assets/images/branding/vu-badge.png" alt="Victoria University badge" width="44" height="44"></span>
+      <span class="brand__text"><strong>Apophia</strong><em>Guild President 2027/2028</em></span>
+    </a>
+    <nav class="nav__links" id="primary-nav" aria-label="Primary">
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+          <li><a href="vision.html">Vision</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="campaign.html">Campaign</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="mobile-cta"><a href="why.html">Why Apophia?</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--gold btn--sm nav__cta" href="why.html">Why Apophia? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="nav__progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="page-hero page-hero--slide">
+  <div class="page-hero__bg" aria-hidden="true">
+    <div class="page-hero__slides">
+      <div class="page-hero__slide is-active" style="background-image:url('assets/images/victoria-university/vu-grad-02.jpg')"></div>
+      <div class="page-hero__slide" style="background-image:url('assets/images/victoria-university/vu-grad-03.jpg')"></div>
+      <div class="page-hero__slide" style="background-image:url('assets/images/victoria-university/vu-campus-b.jpg')"></div>
+      <div class="page-hero__slide" style="background-image:url('assets/images/victoria-university/vu-campus-c.jpg')"></div>
+    </div>
+    <div class="page-hero__overlay"></div>
+  </div>
+  <div class="container">
+    <p class="crumb" data-reveal><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Gallery</span></p>
+    <div class="page-hero__grid">
+      <div>
+        <span class="eyebrow" data-reveal>Photo gallery</span>
+        <h1 class="display h1" data-split style="margin-top:22px">Photo Gallery</h1>
+        <p class="lead page-hero__intro" data-reveal>Portraits, events and ceremonies from Apophia's time at Victoria University. Select any photograph to view it fullscreen.</p>
+      </div>
+      <div data-reveal="fade"><div class="eyes" data-eyes aria-hidden="true"><span class="eye"><span class="eye__pupil"></span><span class="eye__lid"></span></span><span class="eye"><span class="eye__pupil"></span><span class="eye__lid"></span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section s-dark" style="padding-top:clamp(48px,6vw,88px)">
+  <div class="container">
+    <div class="filters" role="group" aria-label="Filter photographs">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="portraits" aria-pressed="false">Portraits</button>
+      <button class="filter" type="button" data-filter="events" aria-pressed="false">Events</button>
+      <button class="filter" type="button" data-filter="ceremony" aria-pressed="false">Ceremony</button>
+    </div>
+    <div class="masonry" id="gallery-grid">
+      <button class="g-item" type="button" data-cat="portraits" data-label="Portrait" data-title="Seated portrait" data-full="assets/images/apophia/seated-portrait-hero-lg.jpg" aria-label="View photograph: Seated portrait">
+        <img src="assets/images/apophia/seated-portrait-hero-md.jpg" srcset="assets/images/apophia/seated-portrait-hero-md.jpg 675w, assets/images/apophia/seated-portrait-hero-lg.jpg 1350w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="675" height="900" alt="Apophia smiling, seated in a tufted leather armchair in a white shirt and brown tie" loading="eager" decoding="async">
+        <span class="g-item__cap"><span>Portrait</span><strong>Seated portrait</strong></span>
+      </button>
+      <button class="g-item" type="button" data-cat="ceremony" data-label="Ceremony" data-title="Graduation procession" data-full="assets/images/apophia/graduation-mace-lg.jpg" aria-label="View photograph: Graduation procession">
+        <img src="assets/images/apophia/graduation-mace-md.jpg" srcset="assets/images/apophia/graduation-mace-md.jpg 600w, assets/images/apophia/graduation-mace-lg.jpg 1200w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="600" height="900" alt="Apophia in graduation regalia carrying a golden ceremonial mace at a Victoria University graduation" loading="eager" decoding="async">
+        <span class="g-item__cap"><span>Ceremony</span><strong>Graduation procession</strong></span>
+      </button>
+      <button class="g-item" type="button" data-cat="portraits" data-label="On campus" data-title="On the Victoria University campus" data-full="assets/images/apophia/campus-standing-lg.jpg" aria-label="View photograph: On the Victoria University campus">
+        <img src="assets/images/apophia/campus-standing-md.jpg" srcset="assets/images/apophia/campus-standing-md.jpg 675w, assets/images/apophia/campus-standing-lg.jpg 810w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="675" height="900" alt="Apophia standing and smiling on the Victoria University campus in a chartreuse blouse and plum trousers" loading="eager" decoding="async">
+        <span class="g-item__cap"><span>On campus</span><strong>On the Victoria University campus</strong></span>
+      </button>
+      <button class="g-item" type="button" data-cat="events" data-label="Event" data-title="July Intake Orientation" data-full="assets/images/apophia/orientation-speaker-lg.jpg" aria-label="View photograph: July Intake Orientation">
+        <img src="assets/images/apophia/orientation-speaker-md.jpg" srcset="assets/images/apophia/orientation-speaker-md.jpg 900w, assets/images/apophia/orientation-speaker-lg.jpg 1800w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="900" height="601" alt="Apophia speaking into a microphone at a Victoria University July Intake Orientation" loading="lazy" decoding="async">
+        <span class="g-item__cap"><span>Event</span><strong>July Intake Orientation</strong></span>
+      </button>
+      <button class="g-item" type="button" data-cat="portraits events" data-label="Event" data-title="At the University Auditorium" data-full="assets/images/apophia/auditorium-flowers-lg.jpg" aria-label="View photograph: At the University Auditorium">
+        <img src="assets/images/apophia/auditorium-flowers-md.jpg" srcset="assets/images/apophia/auditorium-flowers-md.jpg 675w, assets/images/apophia/auditorium-flowers-lg.jpg 1350w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="675" height="900" alt="Apophia seated on a red stage platform with white flowers in front of a Victoria University Auditorium banner" loading="lazy" decoding="async">
+        <span class="g-item__cap"><span>Event</span><strong>At the University Auditorium</strong></span>
+      </button>
+      <button class="g-item" type="button" data-cat="portraits" data-label="On campus" data-title="Walking the courtyard" data-full="assets/images/apophia/campus-walking-lg.jpg" aria-label="View photograph: Walking the courtyard">
+        <img src="assets/images/apophia/campus-walking-md.jpg" srcset="assets/images/apophia/campus-walking-md.jpg 675w, assets/images/apophia/campus-walking-lg.jpg 810w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="675" height="900" alt="Apophia walking across a paved campus courtyard, glancing to her side" loading="lazy" decoding="async">
+        <span class="g-item__cap"><span>On campus</span><strong>Walking the courtyard</strong></span>
+      </button>
+      <button class="g-item" type="button" data-cat="ceremony" data-label="Ceremony" data-title="Graduation ceremony, photo NTV Uganda" data-full="assets/images/apophia/ntv-graduation-lg.jpg" aria-label="View photograph: Graduation ceremony, photo NTV Uganda">
+        <img src="assets/images/apophia/ntv-graduation-md.jpg" srcset="assets/images/apophia/ntv-graduation-md.jpg 900w, assets/images/apophia/ntv-graduation-lg.jpg 1274w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="900" height="730" alt="Apophia in graduation regalia holding the golden mace on stage at a graduation ceremony" loading="lazy" decoding="async">
+        <span class="g-item__cap"><span>Ceremony</span><strong>Graduation ceremony, photo NTV Uganda</strong></span>
+      </button>
+      <button class="g-item" type="button" data-cat="portraits" data-label="Portrait" data-title="Seated portrait, second frame" data-full="assets/images/apophia/seated-portrait-lg.jpg" aria-label="View photograph: Seated portrait, second frame">
+        <img src="assets/images/apophia/seated-portrait-md.jpg" srcset="assets/images/apophia/seated-portrait-md.jpg 675w, assets/images/apophia/seated-portrait-lg.jpg 1350w" sizes="(max-width: 640px) 48vw, (max-width: 1100px) 45vw, 400px" width="675" height="900" alt="Apophia seated in a leather armchair, smiling, with a Victoria University banner behind her" loading="lazy" decoding="async">
+        <span class="g-item__cap"><span>Portrait</span><strong>Seated portrait, second frame</strong></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+  <div class="lb__stage"></div>
+  <div class="lb__bar"><p class="lb__cap"></p><p class="lb__count" aria-live="polite"></p></div>
+  <button class="lb__btn lb__close" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="lb__btn lb__prev" type="button" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb__btn lb__next" type="button" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Apophia, home">
+          <span class="brand__logo"><img src="assets/images/branding/vu-badge.png" alt="Victoria University badge" width="44" height="44" loading="lazy"></span>
+          <span class="brand__text"><strong>Victoria University</strong><em>Kampala, Uganda</em></span>
+        </a>
+        <p class="footer__name display">Apophia</p>
+        <p class="dim">Vice Guild President and candidate for Guild President 2027/2028.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+          <li><a href="vision.html">Vision</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="campaign.html">Campaign</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="why.html">Why Apophia?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><span class="ph" data-config="email">[Add campaign email]</span></li>
+          <li><span class="ph" data-config="phone">[Add campaign phone]</span></li>
+          <li><a href="https://www.vu.ac.ug/" target="_blank" rel="noopener noreferrer">Victoria University official website</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Apophia for Guild President. All rights reserved.</span>
+      <span>A candidate's personal website. Not an official Victoria University or Guild publication.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/cursor-eyes.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>
